@@ -6,9 +6,11 @@ The Python version runs the diagonal search using CPython, GMP and PARI/GP. The 
 
 ## Verify both discoveries
 
-From the extracted `Gaussian-Prime-Search` directory, run these two commands. They need only Python 3.9 or later and finish in seconds.
+Clone the repository, then run the two verification commands. They need only Git and Python 3.9 or later, and they finish in seconds.
 
 ```sh
+git clone https://github.com/garyrob/gaussian-prime-search.git
+cd gaussian-prime-search
 python3 proof/verify_proof.py proof/examples/5746961384300723.json
 python3 proof/verify_proof.py proof/examples/73117879710342023.json
 ```
@@ -19,7 +21,7 @@ For a new search, follow the [Debian instructions](LINUX.md) or the Mac instruct
 
 ## Run it on an Apple Silicon Mac
 
-Unzip the source, open Terminal in the resulting `Gaussian-Prime-Search` folder and install the native dependencies you need. The following Python commands used Apple's native arm64 Python 3.9 or newer. A native Homebrew Python also works. Run a Python interpreter built for the same architecture as GMP.
+Clone the repository as shown above, open Terminal in the `gaussian-prime-search` folder and install the native dependencies you need. The following Python commands used Apple's native arm64 Python 3.9 or newer. A native Homebrew Python also works. Run a Python interpreter built for the same architecture as GMP.
 
 ```sh
 brew install gmp pari

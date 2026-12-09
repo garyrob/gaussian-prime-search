@@ -1,20 +1,27 @@
 # Continue the Gaussian-prime search on Debian
 
-This source archive is sufficient to start a fresh search on Debian. To resume the original diagonal run, also extract the separate `Gaussian-Prime-Run.zip` archive into the same directory. It holds the SQLite checkpoints. The examples below assume the sources and any saved run are in your home directory.
+This repository is sufficient to start a fresh search on Debian. To resume the original diagonal run, you also need its SQLite checkpoints. They are not in the repository but in the separate `Gaussian-Prime-Run.zip` archive. Extract it in your home directory, next to the clone. The examples below assume the clone and any saved run are in your home directory.
 
 ## Build and test
 
 ```sh
 cd ~
 sudo apt update
-sudo apt install unzip build-essential pkg-config libgmp-dev libsqlite3-dev pari-gp python3 cargo rustc
-unzip Gaussian-Prime-Search-Code.zip
-cd ~/Gaussian-Prime-Search
+sudo apt install git build-essential pkg-config libgmp-dev libsqlite3-dev pari-gp python3 cargo rustc
+git clone https://github.com/garyrob/gaussian-prime-search.git
+cd ~/gaussian-prime-search
 rustc --version
 cargo build --release --locked
 cargo test --release --locked
 ./target/release/gauss-hunt self-check
 python3 tests/check_small_box.py
+python3 proof/verify_proof.py proof/examples/5746961384300723.json
+python3 proof/verify_proof.py proof/examples/73117879710342023.json
+```
+
+If you extracted `Gaussian-Prime-Run.zip`, also check the proof of its largest component:
+
+```sh
 python3 ../Gaussian-Prime-Run/verify_proof.py ../Gaussian-Prime-Run/largest-component-proof.json
 ```
 
@@ -32,7 +39,7 @@ lscpu -p=SOCKET,CORE | sed '/^#/d' | sort -u | wc -l
 The second command counts distinct physical cores. On a nominal 12-core system, test 6, 8 and 12 worker threads. Each trial below gets a separate database and an equal ten-minute budget. Compare **placements per second** by dividing the placements on the last line by elapsed seconds. Compare the runs at the same target, wheel and sieve settings. Record the data from the actual box before converting a week of runtime into a trial count.
 
 ```sh
-cd ~/Gaussian-Prime-Search
+cd ~/gaussian-prime-search
 mkdir -p ~/gauss-bench
 for t in 6 8 12; do
   ./target/release/gauss-hunt search --mode general --target 26 --wheel 61 --sieve 20000 \
@@ -49,7 +56,7 @@ The diagonal driver below pursues even sizes. For 23, use a real-axis run. The a
 On a machine available for a week, this command gives the compact axial search seven days. Adjust `--threads` to the count that works well on the Linux box.
 
 ```sh
-cd ~/Gaussian-Prime-Search
+cd ~/gaussian-prime-search
 mkdir -p ~/gauss-odd
 ./target/release/gauss-hunt search --mode axis --target 23 --threads 8 --hours 168 \
   --wheel 53 --sieve 5003 --block-size 32768 --db "$HOME/gauss-odd/axis23.sqlite"
@@ -81,7 +88,7 @@ The triple through 19 has seven exterior neighbors. The component through 83 has
 The graduated driver tests progressively higher thresholds. When it sees the checkpoint for an already-successful stage, it verifies that result and advances. At an incomplete stage it resumes the first unfinished block. It independently checks new sizes, writes its best result into `best.json`, and switches to the next even target after a success. Exact odd sizes also have a separate axis search. Use the same database on one machine at a time.
 
 ```sh
-cd ~/Gaussian-Prime-Search
+cd ~/gaussian-prime-search
 python3 examples/graduated_search.py --minutes 10080 --threads 12 --dir ~/Gaussian-Prime-Run
 ```
 
@@ -99,8 +106,8 @@ Description=Gaussian prime cluster search
 
 [Service]
 Type=simple
-WorkingDirectory=%h/Gaussian-Prime-Search
-ExecStart=/usr/bin/python3 %h/Gaussian-Prime-Search/examples/graduated_search.py --minutes 525600 --threads 12 --dir %h/Gaussian-Prime-Run
+WorkingDirectory=%h/gaussian-prime-search
+ExecStart=/usr/bin/python3 %h/gaussian-prime-search/examples/graduated_search.py --minutes 525600 --threads 12 --dir %h/Gaussian-Prime-Run
 Restart=on-failure
 RestartSec=30
 
@@ -111,7 +118,7 @@ WantedBy=default.target
 The service above runs the even-size ladder. To have this service pursue 23 instead, replace its `ExecStart` line with the following line, after creating `~/gauss-odd`:
 
 ```ini
-ExecStart=%h/Gaussian-Prime-Search/target/release/gauss-hunt search --mode axis --target 23 --wheel 53 --sieve 5003 --block-size 32768 --threads 8 --hours 8760 --db %h/gauss-odd/axis23.sqlite
+ExecStart=%h/gaussian-prime-search/target/release/gauss-hunt search --mode axis --target 23 --wheel 53 --sieve 5003 --block-size 32768 --threads 8 --hours 8760 --db %h/gauss-odd/axis23.sqlite
 ```
 
 To start the selected search now and at future boots:
