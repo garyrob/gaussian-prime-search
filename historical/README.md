@@ -1,5 +1,7 @@
 # Original discovery program
 
+> **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/my-trivial-but-fun-new-finding-in-number-theory/>.
+
 The short C++17 program in this directory is the version used in the December 2026 Mac search. Mode 0 found the component centered at 5,746,961,384,300,723 on the real axis. Mode 1 found the component centered at 73,117,879,710,342,023. The search used GMP for probable-prime filtering. The standalone certificates in [proof/examples](../proof/examples/) prove both results and their complete exterior boundaries.
 
 For ongoing searches use the Rust program described in the [main guide](../README.md). The original program is included here to document the computation. It targets 64-bit macOS or Linux and expects five positional arguments. In order, they are a stopping time in Unix seconds, wheel cutoff, sieve cutoff, block size and mode. The configuration for both discoveries used cutoffs 61 and 4999 and a block size of 8192.

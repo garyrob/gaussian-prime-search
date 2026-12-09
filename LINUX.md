@@ -1,6 +1,8 @@
 # Continue the Gaussian-prime search on Debian
 
-**Untested.** The code has been run only on an Apple Silicon Mac. These instructions are AI-written and should work on Debian or Ubuntu, but no one has tried them yet.
+> **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/my-trivial-but-fun-new-finding-in-number-theory/>.
+
+**Untested.** The code has been run only on an Apple Silicon Mac. These instructions should work on Debian or Ubuntu, but no one has tried them yet.
 
 This repository is sufficient to start a fresh search on Debian. To resume the original diagonal run, you also need its SQLite checkpoints. They are not in the repository but in the separate `Gaussian-Prime-Run.zip` archive. Extract it in your home directory, next to the clone. The examples below assume the clone and any saved run are in your home directory.
 

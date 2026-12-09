@@ -1,6 +1,8 @@
 # Gaussian prime cluster search
 
-A human-written description of this project is at <https://garyrobinson.net/2026/12/09/my-trivial-but-fun-new-finding-in-number-theory/>. What follows are AI-written instructions for running it.
+> **Human-written:** the project description on the repository owner's personal site, <https://garyrobinson.net/2026/12/09/my-trivial-but-fun-new-finding-in-number-theory/>.
+>
+> **AI-written:** this README, which covers only how to run the code, and all other documentation in this repository.
 
 ## Platforms
 

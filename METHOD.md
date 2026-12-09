@@ -1,6 +1,6 @@
 # How the search works
 
-AI-written technical notes. A human-written description of the project is at <https://garyrobinson.net/2026/12/09/my-trivial-but-fun-new-finding-in-number-theory/>. For how to run the code, see the [README](README.md).
+> **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/my-trivial-but-fun-new-finding-in-number-theory/>. For how to run the code, see the [README](README.md).
 
 This program searches for large clusters away from the exceptional 96-prime component around the origin. A checker move from `(x,y)` adds one of `(1,1), (1,-1), (-1,1), (-1,-1)`. The size reported for a discovery is the number of primes in its entire connected component. Every reported member and every site on its exterior boundary is checked with PARI/GP.
 

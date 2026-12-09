@@ -1,5 +1,7 @@
 # Wide diagonal search
 
+> **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/my-trivial-but-fun-new-finding-in-number-theory/>.
+
 The Rust mode `diagonal-wide` searches the 44-site window used for the even-size time forecasts. The window has 22 sites on each side of the line x = y. Its two possible crossings of that line are ten diagonal steps apart. The code checks both crossings and follows each qualifying seed across the entire Gaussian-prime lattice to certify its component. The `general` mode uses the original 32-site window.
 
 Start a one-minute search for a component of at least 24 Gaussian primes with a separate checkpoint.
