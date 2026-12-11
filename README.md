@@ -123,6 +123,7 @@ python3 proof/verify_proof.py component-proof.json
 
 - [LINUX.md](LINUX.md): benchmarking thread counts, week-long runs and restarting after a reboot on Linux (untested)
 - [DAY-ESTIMATE.md](DAY-ESTIMATE.md): what a day of searching might find. `python3 examples/cluster_times.py --million-per-second 500` prints median search times for sizes 24–45.
+- `python3 examples/zoo_routes.py`: rebuilds the 52 maximal shapes cataloged in *The Gaussian Zoo* (Renze, Wagon and Wick, 2001), checks their sizes against the paper and finds the longest checker-move route in each. The longest is 40 moves through 41 points, in the Great Bird. It takes a few seconds.
 - [ODD-SIZES.md](ODD-SIZES.md): a 23-site shape whose exterior neighbors can all be kept composite
 - [FAST-AXIS.md](FAST-AXIS.md): an optional C++ packed-sieve search for 23 connected primes on the real axis
 - [historical/](historical/README.md): the original C++ search that found both 23-prime components
