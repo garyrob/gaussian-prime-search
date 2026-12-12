@@ -1,6 +1,6 @@
 # An admissible isolated 23-prime shape
 
-> **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/my-trivial-but-fun-new-finding-in-number-theory/>.
+> **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/gaussian-primes-and-the-moat-problem/>.
 
 An odd number of sites can be reached by centering the shape on a Gaussian prime on the real axis. Here is a connected 23-site example for which every local divisibility condition can be satisfied and all 34 exterior checker neighbors can simultaneously be forced composite. Finding an actual all-prime placement of this particular shape is a separate computational problem.
 

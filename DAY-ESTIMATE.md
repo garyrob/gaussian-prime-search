@@ -1,6 +1,6 @@
 # What a day of the diagonal search might find
 
-> **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/my-trivial-but-fun-new-finding-in-number-theory/>.
+> **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/gaussian-primes-and-the-moat-problem/>.
 
 If the Rust compact diagonal search sustains **100 million selected placements per second** for 24 hours on a fresh database, a prime-pattern heuristic predicts **about 17 placements with at least 24 connected primes, including about 1.2 with at least 26**. This assumes a wheel cutoff of 73 and 32,768 placements per block. The rate counts placements handed to the segmented sieve. A single placement contains up to 16 distinct norms.
 

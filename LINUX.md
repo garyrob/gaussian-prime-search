@@ -1,6 +1,6 @@
 # Continue the Gaussian-prime search on Debian
 
-> **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/my-trivial-but-fun-new-finding-in-number-theory/>.
+> **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/gaussian-primes-and-the-moat-problem/>.
 
 **Untested.** The code has been run only on an Apple Silicon Mac. These instructions should work on Debian or Ubuntu, but no one has tried them yet.
 

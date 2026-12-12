@@ -1,6 +1,6 @@
 # Fast search for 23 connected primes on the real axis
 
-> **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/my-trivial-but-fun-new-finding-in-number-theory/>.
+> **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/gaussian-primes-and-the-moat-problem/>.
 
 This optional C++17 program implements the packed sieve that first found the 23-prime component centered at **5,746,961,384,300,723**. It scans four specific connected shapes. Each has a central rational prime congruent to 3 modulo 4 and eleven pairs of Gaussian primes exchanged by conjugation. A hit requires twelve distinct prime values. The general diagonal search and the Great Bird search use separate programs.
 

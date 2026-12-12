@@ -1,6 +1,6 @@
 # Gaussian prime cluster search
 
-> **Human-written:** the project description on the repository owner's personal site, <https://garyrobinson.net/2026/12/09/my-trivial-but-fun-new-finding-in-number-theory/>.
+> **Human-written:** the project description on the repository owner's personal site, <https://garyrobinson.net/2026/12/09/gaussian-primes-and-the-moat-problem/>.
 >
 > **AI-written:** all the code in this repository, this README, which covers only how to run the code, and all other documentation here.
 
