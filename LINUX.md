@@ -2,7 +2,7 @@
 
 > **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/gaussian-primes-and-the-moat-problem/>.
 
-**Not checked step by step.** A variant of this code ran on a Linux box and found the 27-prime component there ([METHOD.md](METHOD.md#the-27-prime-component) says how it differed). These instructions were written on an Apple Silicon Mac, though, and have not been checked on Linux one step at a time. They should work on Debian or Ubuntu.
+**Not checked step by step.** A close copy of this code has been built and run on a Linux box, but these instructions were written on an Apple Silicon Mac and have not been checked on Linux one step at a time. They should work on Debian or Ubuntu.
 
 This repository is sufficient to start a fresh search on Debian. To resume the original diagonal run, you also need its SQLite checkpoints. They are not in the repository but in the separate `Gaussian-Prime-Run.zip` archive. Extract it in your home directory, next to the clone. The examples below assume the clone and any saved run are in your home directory.
 
