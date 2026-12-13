@@ -16,7 +16,8 @@ const HELP: &str = r#"gauss-hunt searches for fixed checker-connected Gaussian p
   gauss-hunt box XMIN XMAX YMIN YMAX [--target N] [--include-central]
   gauss-hunt self-check
 
-Diagonal modes default to target 24; axis and bird modes default to 23. Each run defaults to 60 seconds.
+Diagonal modes default to target 24; axis and bird modes default to 23. A run lasts 60 seconds unless
+--hours, --seconds or --blocks is given. With --blocks and no time limit, it runs until those blocks are done.
 The same database resumes the same configuration. Use a separate DB when changing the shape,
 target, block size or sieve cutoffs. A fixed block count is additional work for this invocation.
 Box bounds are inclusive. Results --size N filters by exact certified component size.
