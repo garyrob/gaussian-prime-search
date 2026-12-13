@@ -10,7 +10,7 @@ A component is a set of Gaussian primes joined by checker moves (diagonal steps 
 
 The largest found so far has **27 primes**. Its center is the prime 16,658,629,816,256,936,467 on the real axis, and the other 26 are 13 pairs above and below the axis. All 41 Gaussian integers one checker move outside it are composite. Its longest route that visits no prime twice has 24 moves, through 25 primes.
 
-A variant of this code found it on a 12-core Linux box. The code here finds it with the same search, in about two and a half minutes on an Apple M4 Max: see [Search](#search). [METHOD.md](METHOD.md#the-27-prime-component) describes the component, how the variant differed and how lucky the find was.
+A variant of this code found it on a 12-core Linux box. The code here finds it with the same search, in a little under two and a half minutes on an Apple M4 Max: see [Search](#search). [METHOD.md](METHOD.md#the-27-prime-component) describes the component, how the variant differed and how lucky the find was.
 
 Earlier runs found two components of 23 primes, centered on the real axis at 5,746,961,384,300,723 and 73,117,879,710,342,023.
 
@@ -78,7 +78,7 @@ The search that finds the 27-prime component, run from its first block through t
 ./target/release/gauss-hunt results --db axis-wide-25.sqlite
 ```
 
-This is the 29-site real-axis search, asked for components of 25 or more primes. With 12 threads on an Apple M4 Max it takes about two and a half minutes. The search prints one line when it certifies the component, and `results` prints all of its primes and exterior neighbors. To replay only the block that holds it, which takes a fraction of a second, start a new database at that block:
+This is the 29-site real-axis search, asked for components of 25 or more primes. With 12 threads on an Apple M4 Max it takes a little under two and a half minutes. The search prints one line when it certifies the component, and `results` prints all of its primes and exterior neighbors. To replay only the block that holds it, which takes a fraction of a second, start a new database at that block:
 
 ```sh
 ./target/release/gauss-hunt search --mode axis-wide --target 25 --threads 1 --wheel 73 --sieve 5003 --block-size 32768 --start-block 4004340 --blocks 1 --db replay-27.sqlite
