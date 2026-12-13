@@ -2,24 +2,35 @@
 
 > **Human-written:** the project description on the repository owner's personal site, <https://garyrobinson.net/2026/12/09/gaussian-primes-and-the-moat-problem/>.
 >
-> **AI-written:** all the code in this repository, this README, which covers only how to run the code, and all other documentation here.
+> **AI-written:** all the code in this repository, this README, which covers what the code found and how to run it, and all other documentation here.
+
+## What it found
+
+A component is a set of Gaussian primes joined by checker moves (diagonal steps of length √2), with no other Gaussian prime a checker move away from any of them. Around the origin, 96 Gaussian primes form one exceptional component. This code looks for large components elsewhere.
+
+The largest found so far has **27 primes**. Its center is the prime 16,658,629,816,256,936,467 on the real axis, and the other 26 are 13 pairs above and below the axis. All 41 Gaussian integers one checker move outside it are composite. Its longest route that visits no prime twice has 24 moves, through 25 primes.
+
+A variant of this code found it on a 12-core Linux box. The code here finds it with the same search, in about two and a half minutes on an Apple M4 Max: see [Search](#search). [METHOD.md](METHOD.md#the-27-prime-component) describes the component, how the variant differed and how lucky the find was.
+
+Earlier runs found two components of 23 primes, centered on the real axis at 5,746,961,384,300,723 and 73,117,879,710,342,023.
 
 ## Platforms
 
-The code has been tested only on an Apple Silicon Mac. Nothing in it is specific to that machine: it is Rust, C and Python using GMP, PARI/GP and SQLite. It should also run on Intel Macs and on Linux (x86-64 or ARM64), but those are untested. Native Windows is not supported.
+The code has been built, tested and run on an Apple Silicon Mac. Nothing in it is specific to one machine: it is Rust, C, C++ and Python using GMP, PARI/GP and SQLite. A variant of it ran on Linux, where it found the 27-prime component, but the Linux instructions here and in [LINUX.md](LINUX.md) have not been checked step by step. It should also run on Intel Macs, which is untested. Native Windows is not supported.
 
-## Verify the two 23-prime components
+## Verify the three components
 
 This needs only Git and Python 3.9 or later.
 
 ```sh
 git clone https://github.com/garyrob/gaussian-prime-search.git
 cd gaussian-prime-search
+python3 proof/verify_proof.py proof/examples/16658629816256936467.json
 python3 proof/verify_proof.py proof/examples/5746961384300723.json
 python3 proof/verify_proof.py proof/examples/73117879710342023.json
 ```
 
-Each prints `Verified 23 connected Gaussian primes and all … exterior neighbors.`
+The first prints `Verified 27 connected Gaussian primes and all 41 exterior neighbors.` The other two print the same line for 23 primes, with 35 and 34 exterior neighbors.
 
 ## Install dependencies
 
@@ -31,7 +42,7 @@ brew install rust pkgconf gmp pari
 
 Use a Python built for the same architecture as GMP. On Apple Silicon, Apple's `/usr/bin/python3` and Homebrew's `python3` both work.
 
-**Debian or Ubuntu (untested).** If the packaged Rust is too old to build the project, install the current one with [rustup](https://rustup.rs).
+**Debian or Ubuntu (unverified).** If the packaged Rust is too old to build the project, install the current one with [rustup](https://rustup.rs).
 
 ```sh
 sudo apt install git build-essential pkg-config libgmp-dev libsqlite3-dev pari-gp python3 cargo rustc
@@ -51,13 +62,27 @@ python3 tests/check_small_box.py
 
 ## Search
 
-A search saves its progress in the SQLite file named by `--db`. Run the same command again to resume. You can change `--threads` and the time budget, but keep `--mode`, `--target`, `--wheel`, `--sieve` and `--block-size` the same, or use a new database. Without `--hours` or `--seconds`, a run lasts 60 seconds. On a Mac, put `caffeinate -i` in front of a long search to keep the machine awake.
+A search saves its progress in the SQLite file named by `--db`. Run the same command again to resume. You can change `--threads` and the time budget, but keep `--mode`, `--target`, `--wheel`, `--sieve` and `--block-size` the same, or use a new database. Without `--hours`, `--seconds` or `--blocks`, a run lasts 60 seconds. With `--blocks N` and no time limit, it runs until N more blocks are done. On a Mac, put `caffeinate -i` in front of a long search to keep the machine awake.
 
 A run that finishes at once and finds the four-prime clusters through 18+17i and 48+47i:
 
 ```sh
 ./target/release/gauss-hunt search --target 4 --threads 1 --wheel 5 --sieve 97 --block-size 16 --blocks 1 --db four.sqlite
 ./target/release/gauss-hunt results --db four.sqlite
+```
+
+The search that finds the 27-prime component, run from its first block through the block that holds the component:
+
+```sh
+./target/release/gauss-hunt search --mode axis-wide --target 25 --threads 12 --wheel 73 --sieve 5003 --block-size 32768 --blocks 4004341 --db axis-wide-25.sqlite
+./target/release/gauss-hunt results --db axis-wide-25.sqlite
+```
+
+This is the 29-site real-axis search, asked for components of 25 or more primes. With 12 threads on an Apple M4 Max it takes about two and a half minutes. The search prints one line when it certifies the component, and `results` prints all of its primes and exterior neighbors. To replay only the block that holds it, which takes a fraction of a second, start a new database at that block:
+
+```sh
+./target/release/gauss-hunt search --mode axis-wide --target 25 --threads 1 --wheel 73 --sieve 5003 --block-size 32768 --start-block 4004340 --blocks 1 --db replay-27.sqlite
+./target/release/gauss-hunt results --db replay-27.sqlite
 ```
 
 A day-long search for an even-sized component of 24 or more primes:
@@ -121,10 +146,10 @@ python3 proof/verify_proof.py component-proof.json
 
 ## More
 
-- [LINUX.md](LINUX.md): benchmarking thread counts, week-long runs and restarting after a reboot on Linux (untested)
+- [LINUX.md](LINUX.md): benchmarking thread counts, week-long runs and restarting after a reboot on Linux (not checked step by step)
 - [DAY-ESTIMATE.md](DAY-ESTIMATE.md): what a day of searching might find. `python3 examples/cluster_times.py --million-per-second 500` prints median search times for sizes 24–45.
 - `python3 examples/zoo_routes.py`: rebuilds the 52 maximal shapes cataloged in *The Gaussian Zoo* (Renze, Wagon and Wick, 2001), checks their sizes against the paper and finds the longest checker-move route in each. The longest is 40 moves through 41 points, in the Great Bird. It takes a few seconds.
 - [ODD-SIZES.md](ODD-SIZES.md): a 23-site shape whose exterior neighbors can all be kept composite
 - [FAST-AXIS.md](FAST-AXIS.md): an optional C++ packed-sieve search for 23 connected primes on the real axis
 - [historical/](historical/README.md): the original C++ search that found both 23-prime components
-- [METHOD.md](METHOD.md): how the search works, benchmarks and sources
+- [METHOD.md](METHOD.md): how the search works, the 27-prime component, benchmarks and sources

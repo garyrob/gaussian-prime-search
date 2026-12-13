@@ -4,9 +4,9 @@
 
 This program searches for large clusters away from the exceptional 96-prime component around the origin. A checker move from `(x,y)` adds one of `(1,1), (1,-1), (-1,1), (-1,-1)`. The size reported for a discovery is the number of primes in its entire connected component. Every reported member and every site on its exterior boundary is checked with PARI/GP.
 
-The Python version runs the diagonal search using CPython, GMP and PARI/GP. The Rust version also supplies a faster diagonal search, two real-axis search templates for odd sizes, a Great Bird search, and a complete search of a finite rectangle. The timings below were obtained on an Apple M4 Max MacBook Pro.
+The Python version runs the diagonal search using CPython, GMP and PARI/GP. The Rust version also supplies a faster diagonal search, two real-axis search templates for odd sizes, a Great Bird search, and a complete search of a finite rectangle. Unless stated otherwise, the timings below were obtained on an Apple M4 Max MacBook Pro.
 
-The first certificate in `proof/examples` verifies 23 primes and 35 composite exterior neighbors. All 23 of those primes are part of the reflected Great Bird. The second verifies 23 primes and 34 composite exterior neighbors. Each certificate contains both coordinates of every member. The [original C++ search](historical/README.md) found both components.
+`proof/examples` holds three certificates. `16658629816256936467.json` verifies 27 primes and 41 composite exterior neighbors. The Rust `axis-wide` search found that component, as described [below](#the-27-prime-component). `5746961384300723.json` verifies 23 primes and 35 composite exterior neighbors. All 23 of those primes are part of the reflected Great Bird. `73117879710342023.json` verifies 23 primes and 34 composite exterior neighbors. Each certificate contains both coordinates of every member. The [original C++ search](historical/README.md) found both 23-prime components.
 
 ## Why the diagonal is worthwhile
 
@@ -40,6 +40,16 @@ For exactly 23 connected primes, use the real-axis modes. Reflection across the 
 A search records verified components of size **at least** its target. For example, a 21-site seed can prompt a flood fill that finds another pair outside the template. `results --size 23` prints only records whose full component has **exactly 23** members. An empty result means that the searched placements have yielded no verified component of that exact size.
 
 `axis` and `axis-mirror` use the compact 25-site template, with targets 1 through 25. `axis-wide` and `axis-wide-mirror` use the 29-site template, with targets 1 through 29. Each mirror reverses the template's real offsets relative to its positive anchor. At targets of 15 or higher these modes choose small-prime residues favorable to *all* template sites. At targets of 19 or higher they permit a seed two sites below the requested threshold, then test its entire component. This is a targeted search over selected placements. The `box` mode covers every shape meeting a finite rectangle.
+
+## The 27-prime component
+
+The largest component found so far has 27 primes: the real prime 16,658,629,816,256,936,467 and 13 conjugate pairs. Measured from that center, they fill every site of the 29-site `axis-wide` template except the pair at 3 ± 7i. The two Gaussian integers there share a norm that is divisible by 233. The component has no loops. Its longest route that visits no prime twice has 24 checker moves and runs between 6 − 10i and 6 + 10i through 25 primes. All 41 exterior neighbors are composite. The template lies inside the Great Bird, so the component does too.
+
+The component was found on a 12-core Linux box by the `axis-wide` search, with wheel cutoff 73, sieve cutoff 5,003 and 32,768 placements per block. That machine ran a variant of this code. A driver script ran the search in 30-second turns with a diagonal search, on 20 threads, and the component turned up 7 minutes 48 seconds into the run. The driver script is not in this repository, and three files it relied on were different there: `src/main.rs`, `src/run.rs` and `src/hunt.rs`, which handle the options, the search loop and the block numbering. The files that hold the template, the sieve and the primality tests (`src/bird.rs`, `src/prime.rs` and `native/prime.c`) were byte for byte the ones here.
+
+The code here reproduces the result. Run on its own from a new database with a target of 25, the search reaches the component in block 4,004,340, after about 131 billion placements, and certifies no other component of 25 or more primes on the way. With 12 threads on an Apple M4 Max that takes about two and a half minutes. The [README](README.md#search) gives the commands, including a replay of that one block.
+
+Finding it so early was lucky. The time model behind `examples/cluster_times.py` puts the median wait for the first 27-prime component from this search at about 153 trillion placements, more than a thousand times as many. It expects 0.10 such components in the whole first band of blocks, and the search had covered 1.4% of that band, which makes the chance roughly one in 700. The model rests on the Bateman–Horn conjecture, so these are heuristic estimates.
 
 ## Small cases
 
@@ -79,4 +89,4 @@ Proof generation uses PARI to factor the smaller numbers needed for Lucas primal
 - John Renze, Stan Wagon and Brian Wick, *The Gaussian Zoo* (2001), for the classification of 52 maximal admissible shapes and occurrence heuristics. [Journal article](https://doi.org/10.1080/10586458.2001.10504440)
 - Jonathan P. Sorenson and Jonathan Webster, *Two algorithms to find primes in patterns* (2020), for wheel and segmented prime-pattern searches. Their complexity bounds apply to linear patterns. The norm polynomials here are quadratic. [Journal article](https://doi.org/10.1090/mcom/3501)
 - S. L. Aletheia-Zomlefer, L. Fukshansky and S. R. Garcia, *The Bateman–Horn conjecture: Heuristic, history, and applications*, for the density model used in estimating search yield. [Journal article](https://doi.org/10.1016/j.exmath.2019.04.005)
-- GMP and PARI/GP documentation on screening and proof. [GMP number-theoretic functions](https://gmplib.org/manual/Number-Theoretic-Functions) · [PARI arithmetic functions](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Arithmetic_functions.html)
+- GMP and PARI/GP documentation on screening and proof. [GMP number-theoretic functions](https://gmplib.org/manual/Number-Theoretic-Functions.html) · [PARI arithmetic functions](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Arithmetic_functions.html)

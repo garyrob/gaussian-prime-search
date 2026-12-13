@@ -2,7 +2,7 @@
 
 > **AI-written.** The human-written project description is at <https://garyrobinson.net/2026/12/09/gaussian-primes-and-the-moat-problem/>.
 
-**Untested.** The code has been run only on an Apple Silicon Mac. These instructions should work on Debian or Ubuntu, but no one has tried them yet.
+**Not checked step by step.** A variant of this code ran on a Linux box and found the 27-prime component there ([METHOD.md](METHOD.md#the-27-prime-component) says how it differed). These instructions were written on an Apple Silicon Mac, though, and have not been checked on Linux one step at a time. They should work on Debian or Ubuntu.
 
 This repository is sufficient to start a fresh search on Debian. To resume the original diagonal run, you also need its SQLite checkpoints. They are not in the repository but in the separate `Gaussian-Prime-Run.zip` archive. Extract it in your home directory, next to the clone. The examples below assume the clone and any saved run are in your home directory.
 
@@ -19,6 +19,7 @@ cargo build --release --locked
 cargo test --release --locked
 ./target/release/gauss-hunt self-check
 python3 tests/check_small_box.py
+python3 proof/verify_proof.py proof/examples/16658629816256936467.json
 python3 proof/verify_proof.py proof/examples/5746961384300723.json
 python3 proof/verify_proof.py proof/examples/73117879710342023.json
 ```
@@ -29,7 +30,7 @@ If you extracted `Gaussian-Prime-Run.zip`, also check the proof of its largest c
 python3 ../Gaussian-Prime-Run/verify_proof.py ../Gaussian-Prime-Run/largest-component-proof.json
 ```
 
-Debian 13 lists Rust 1.85.1 and PARI/GP 2.17.2. Machines with an older compiler can install the current stable Rust toolchain through rustup. The first build needs internet access to fetch the crates named in Cargo.lock. The search itself runs locally. The reference runs used Apple Silicon. The commands above provide a build check, three known search witnesses and an independent small-box comparison on the Linux CPU. [Debian Rust package](https://packages.debian.org/trixie/rustc) · [Debian PARI package](https://packages.debian.org/trixie/pari-gp) · [Official Rust installer](https://rust-lang.org/tools/install/)
+Debian 13 lists Rust 1.85.1 and PARI/GP 2.17.2. Machines with an older compiler can install the current stable Rust toolchain through rustup. The first build needs internet access to fetch the crates named in Cargo.lock. The search itself runs locally. The benchmark in [METHOD.md](METHOD.md) used Apple Silicon. The commands above provide a build check, three known search witnesses and an independent small-box comparison on the Linux CPU. [Debian Rust package](https://packages.debian.org/trixie/rustc) · [Debian PARI package](https://packages.debian.org/trixie/pari-gp) · [Official Rust installer](https://rust-lang.org/tools/install/)
 
 ## Measure sustained performance
 
@@ -86,6 +87,18 @@ A small first run exercises the same real-axis mode:
 ```
 
 The triple through 19 has seven exterior neighbors. The component through 83 has five primes and eleven exterior neighbors. Exact checks at `383 0` and `1523 0` give sizes seven and nine.
+
+## Search for 25 or more
+
+The 27-prime component came from the wider real-axis template. This command gives that search seven days. A new database starts at the first block, so the search meets the known 27-prime component early, in block 4,004,340, and then carries on past it.
+
+```sh
+cd ~/gaussian-prime-search
+mkdir -p ~/gauss-odd
+./target/release/gauss-hunt search --mode axis-wide --target 25 --threads 8 --hours 168 \
+  --wheel 73 --sieve 5003 --block-size 32768 --db "$HOME/gauss-odd/axis-wide-25.sqlite"
+./target/release/gauss-hunt results --db "$HOME/gauss-odd/axis-wide-25.sqlite"
+```
 
 ## Resume and graduate automatically
 
