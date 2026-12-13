@@ -144,6 +144,32 @@ python3 proof/make_proof.py component.json component-proof.json
 python3 proof/verify_proof.py component-proof.json
 ```
 
+## How it works
+
+Three classical theorems and a fast probable-prime test do the speed work while the program runs. A fifth group of published results decided which shape to search, and one unproven conjecture guided the tuning. I checked each against the code.
+
+Used while the search runs
+
+1. Which Gaussian integers are prime (Gauss, building on Fermat's two-squares theorem). A point a+bi with a and b both nonzero is a Gaussian prime exactly when a²+b² is an ordinary prime. A point on the real axis is one when it's an ordinary prime that leaves remainder 3 when divided by 4.
+   - That turns the problem into testing ordinary numbers for primality.
+   - Because a+bi and a−bi give the same number, the 27 primes needed only 14 numbers to be prime.
+2. −1 has a square root mod an odd prime p exactly when p leaves remainder 1 when divided by 4 (Euler's criterion). For each small prime p, this lets the program compute exactly which positions would make a given point's number divisible by p.
+   - When p leaves remainder 1, that's at most 2 positions out of every p.
+   - When p leaves remainder 3, it's no positions at all, unless p divides the point's height above the axis (in a diagonal search, its horizontal distance from the diagonal).
+   - The code finds the square root of −1 by raising a "non-residue" (a number with no square root mod p) to the power (p−1)/4.
+3. The Chinese remainder theorem. This combines the allowed remainders for a chosen set of small primes into allowed remainders for their product. The program can then generate only the positions that survive all of those primes, instead of testing positions and throwing them away.
+4. Fast probable-prime tests (Miller–Rabin and Baillie–PSW, as implemented in the GMP library). A composite number fails Miller–Rabin for at least 3 of every 4 test bases, so checking a 39-digit number takes microseconds. Only a cluster that passes these tests gets a full proof from the PARI/GP math system. The shareable proof files are built on Lucas's primality theorem.
+
+Used to choose what to search
+
+5. Admissible shapes (Jordan & Rabung 1976; Vardi 1998; Renze, Wagon & Wick 2001). A shape is "admissible" if small primes don't rule it out, meaning it could in principle be all primes. Gaussian integers that have no prime factor in common with 2, 3, 5 or 13 repeat with period 390 in both directions. Combined with the Chinese remainder theorem and a computer check of the other small primes, that means every admissible shape whose points are joined by checker moves fits inside one of 52 maximal shapes, including the 45-point Great Bird. That's why the program slides fixed shapes along a line instead of searching the whole plane. Some of its searches run along the diagonal and others along the real axis. A real-axis search found this cluster, using a 29-point shape that is a piece of the Great Bird.
+
+Not a theorem
+
+- The Bateman–Horn conjecture is unproven. It predicts how often a set of polynomials are prime at the same time. It was used to tune the settings and to produce the time estimates, including the estimate that a 27-prime cluster would typically take days to find, not minutes.
+
+None of this rests on the conjecture for correctness. The 27-prime result is proven: every member is proven prime and every neighbor proven composite.
+
 ## More
 
 - [LINUX.md](LINUX.md): benchmarking thread counts, week-long runs and restarting after a reboot on Linux (not checked step by step)
